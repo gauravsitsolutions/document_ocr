@@ -4,11 +4,23 @@ from PIL import Image, UnidentifiedImageError
 from io import BytesIO
 from difflib import SequenceMatcher
 import os
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.ai_extractor import extract_from_image
 from app.pdf_utils import pdf_to_images
 
 app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+     allow_origins=[
+        "http://localhost:5173",   # local frontend
+        "http://localhost:5174/",
+        "http://wcdchrms.in/"  # production frontend (if any)
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 UPLOAD_DIR = "uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
