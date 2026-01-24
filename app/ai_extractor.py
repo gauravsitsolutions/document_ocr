@@ -18,8 +18,27 @@ def extract_from_image(img: Image.Image, doc_type="generic"):
     img.save(buffered, format="PNG")
     img_b64 = base64.b64encode(buffered.getvalue()).decode("utf-8")
 
-    prompt = f"Extract structured JSON from this {doc_type} document."
+    prompt = f"""
+You are an education certificate verification AI.
 
+Extract the following fields from the document image and return JSON ONLY.
+
+Required JSON format:
+{{
+  "qualification": {{ "value": "", "confidence": 0.0 }},
+  "degree_name": {{ "value": "", "confidence": 0.0 }},
+  "board_university": {{ "value": "", "confidence": 0.0 }},
+  "year_of_passing": {{ "value": 0, "confidence": 0.0 }},
+  "percentage": {{ "value": 0.0, "confidence": 0.0 }},
+  "document_type": "Education Certificate",
+  "tampered": false
+}}
+
+Rules:
+- confidence must be between 0 and 1
+- detect percentage even if CGPA is present
+- set tampered=true if text alignment, fonts, or values look edited
+"""
     messages = [
         {
             "role": "user",
