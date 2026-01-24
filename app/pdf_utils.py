@@ -1,10 +1,14 @@
-from pdf2image import convert_from_bytes
+import fitz  # PyMuPDF
 from PIL import Image
-import io
+from io import BytesIO
 
 def pdf_to_images(pdf_bytes: bytes):
-    """
-    Converts PDF bytes into a list of PIL Images
-    """
-    images = convert_from_bytes(pdf_bytes)
+    images = []
+    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+
+    for page in doc:
+        pix = page.get_pixmap(dpi=200)
+        img = Image.open(BytesIO(pix.tobytes("png"))).convert("RGB")
+        images.append(img)
+
     return images
