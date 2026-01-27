@@ -14,8 +14,8 @@ app.add_middleware(
     CORSMiddleware,
      allow_origins=[
         "http://localhost:5173",   # local frontend
-        "http://localhost:5174/",
-        "http://wcdchrms.in/"  # production frontend (if any)
+        "http://localhost:5174",
+        "http://wcdchrms.in"  # production frontend (if any)
     ],
     allow_credentials=True,
     allow_methods=["*"],
